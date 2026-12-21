@@ -83,19 +83,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: height * 0.04),
+              // Keep the illustration in the same lower visual band as the
+              // Figma frames instead of pinning it near the status bar.
+              SizedBox(height: height * 0.25),
               SizedBox(
                 height: height * 0.32,
-                child: Center(
-                  child: FractionallySizedBox(
-                    widthFactor: 0.9,
-                    child: Image.asset(
-                      content.image,
-                      fit: BoxFit.contain,
-                      filterQuality: FilterQuality.high,
-                      semanticLabel: content.title,
-                    ),
-                  ),
+                child: Image.asset(
+                  content.image,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
+                  semanticLabel: content.title,
                 ),
               ),
               const SizedBox(height: 12),

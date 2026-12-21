@@ -60,7 +60,24 @@ flutter:
 
   assets:
     - lib/features/therapist_auth/assets/sela_logo.png
+    - lib/features/therapist_auth/assets/icons/
+    - lib/features/therapist_home/assets/therapist_avatar.png
+    - lib/features/therapist_home/assets/youssef_avatar.png
+    - lib/features/therapist_home/assets/mariam_avatar.png
+    - lib/features/therapist_home/assets/sara_ali_avatar.jpg
+    - lib/features/therapist_home/assets/arrow_right.png
+    - lib/features/therapist_home/assets/icons/notification_bell.png
+    - lib/features/therapist_home/assets/icons/notification_badge.png
+    - lib/features/therapist_home/assets/icons/home.png
+    - lib/features/therapist_home/assets/icons/happy_emoji.png
+    - lib/features/therapist_home/assets/icons/messages.png
+    - lib/features/therapist_home/assets/icons/person.png
     - lib/features/onboarding/assets/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

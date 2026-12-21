@@ -5,7 +5,7 @@ import '../therapist_auth_validators.dart';
 import '../widgets/therapist_auth_primary_button.dart';
 import '../widgets/therapist_auth_text_field.dart';
 import 'therapist_forgot_password_screen.dart';
-import 'therapist_home_screen.dart';
+import '../../../therapist_home/presentation/screens/therapist_home_screen.dart';
 import 'therapist_sign_up_screen.dart';
 
 class TherapistSignInScreen extends StatefulWidget {
@@ -94,7 +94,7 @@ class _TherapistSignInScreenState extends State<TherapistSignInScreen> {
                             TherapistAuthTextField(
                               controller: _emailController,
                               hintText: 'Enter Your Email',
-                              leadingIcon: Icons.mail_outline,
+                              leadingIconAsset: 'lib/features/therapist_auth/assets/icons/email.png',
                               keyboardType: TextInputType.emailAddress,
                               validator: TherapistAuthValidators.email,
                             ),
@@ -102,7 +102,7 @@ class _TherapistSignInScreenState extends State<TherapistSignInScreen> {
                             TherapistAuthTextField(
                               controller: _passwordController,
                               hintText: 'Enter Your Password',
-                              leadingIcon: Icons.lock_outline,
+                              leadingIconAsset: 'lib/features/therapist_auth/assets/icons/lock.png',
                               obscureText: _obscurePassword,
                               validator: TherapistAuthValidators.password,
                               onVisibilityPressed: () {

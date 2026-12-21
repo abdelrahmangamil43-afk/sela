@@ -12,4 +12,7 @@ abstract final class TherapistAuthPalette {
   static const subtitle = Color(0xFF929292);
   static const fieldHint = Color(0xFF888888);
   static const fieldIcon = Color(0xFF8C8C8C);
+  static const error = Color(0xFFB54740);
+  static const errorBackground = Color(0xFFFFF2F1);
+  static const errorBorder = Color(0xFFF2D4D1);
 }

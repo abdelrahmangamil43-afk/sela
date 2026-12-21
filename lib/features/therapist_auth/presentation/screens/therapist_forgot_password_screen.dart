@@ -55,7 +55,8 @@ class _TherapistForgotPasswordScreenState
             TherapistAuthTextField(
               controller: _emailController,
               hintText: 'Enter Your Email',
-              leadingIcon: Icons.mail_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/email.png',
               keyboardType: TextInputType.emailAddress,
               validator: TherapistAuthValidators.email,
               textInputAction: TextInputAction.done,

@@ -60,7 +60,8 @@ class _ChildTeacherSignInScreenState extends State<ChildTeacherSignInScreen> {
             TherapistAuthTextField(
               controller: _usernameController,
               hintText: 'Your username',
-              leadingIcon: Icons.person_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/person.png',
               keyboardType: TextInputType.text,
               validator: _validateUsername,
               textInputAction: TextInputAction.next,
@@ -69,7 +70,8 @@ class _ChildTeacherSignInScreenState extends State<ChildTeacherSignInScreen> {
             TherapistAuthTextField(
               controller: _passwordController,
               hintText: 'Your Password',
-              leadingIcon: Icons.lock_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/lock.png',
               obscureText: _obscurePassword,
               validator: _validatePassword,
               textInputAction: TextInputAction.done,

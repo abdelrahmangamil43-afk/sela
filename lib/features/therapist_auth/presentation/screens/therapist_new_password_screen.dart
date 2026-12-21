@@ -51,7 +51,8 @@ class _TherapistNewPasswordScreenState
             TherapistAuthTextField(
               controller: _passwordController,
               hintText: 'New Password',
-              leadingIcon: Icons.lock_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/lock.png',
               obscureText: _obscurePassword,
               validator: TherapistAuthValidators.password,
               textInputAction: TextInputAction.next,
@@ -63,7 +64,8 @@ class _TherapistNewPasswordScreenState
             TherapistAuthTextField(
               controller: _confirmPasswordController,
               hintText: 'Confirm Password',
-              leadingIcon: Icons.lock_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/lock.png',
               obscureText: _obscureConfirmPassword,
               validator: (value) => TherapistAuthValidators.confirmPassword(
                 value,

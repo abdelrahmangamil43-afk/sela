@@ -63,13 +63,15 @@ class _TherapistSignUpScreenState extends State<TherapistSignUpScreen> {
             TherapistAuthTextField(
               controller: _nameController,
               hintText: 'Enter Your Name',
-              leadingIcon: Icons.person_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/person.png',
             ),
             const SizedBox(height: 10),
             TherapistAuthTextField(
               controller: _emailController,
               hintText: 'Enter Your Email',
-              leadingIcon: Icons.mail_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/email.png',
               keyboardType: TextInputType.emailAddress,
               validator: TherapistAuthValidators.email,
               textInputAction: TextInputAction.next,
@@ -78,7 +80,8 @@ class _TherapistSignUpScreenState extends State<TherapistSignUpScreen> {
             TherapistAuthTextField(
               controller: _passwordController,
               hintText: 'Enter Your Password',
-              leadingIcon: Icons.lock_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/lock.png',
               obscureText: _obscurePassword,
               validator: TherapistAuthValidators.password,
               textInputAction: TextInputAction.next,
@@ -90,7 +93,8 @@ class _TherapistSignUpScreenState extends State<TherapistSignUpScreen> {
             TherapistAuthTextField(
               controller: _confirmPasswordController,
               hintText: 'Confirm Password',
-              leadingIcon: Icons.lock_outline,
+              leadingIconAsset:
+                  'lib/features/therapist_auth/assets/icons/lock.png',
               obscureText: _obscureConfirmPassword,
               validator: (value) => TherapistAuthValidators.confirmPassword(
                 value,
