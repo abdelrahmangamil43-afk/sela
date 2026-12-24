@@ -7,11 +7,10 @@ abstract final class TherapistHomeAssets {
       'lib/features/therapist_home/assets/mariam_avatar.png';
   static const saraAvatar =
       'lib/features/therapist_home/assets/sara_ali_avatar.jpg';
-  static const notification =
-      'lib/features/therapist_home/assets/notification.png';
   static const notificationBell =
       'lib/features/therapist_home/assets/icons/notification_bell.png';
-  static const arrowRight = 'lib/features/therapist_home/assets/arrow_right.png';
+  static const arrowRight =
+      'lib/features/therapist_home/assets/arrow_right.png';
 
   static const homeIcon = 'lib/features/therapist_home/assets/icons/home.png';
   static const childrenIcon =

@@ -2,10 +2,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../therapist_auth/presentation/therapist_auth_palette.dart';
 import '../../domain/therapist_linked_child.dart';
-import '../../therapist_home_assets.dart';
+import '../../../therapist_shared/therapist_shared_assets.dart';
 import '../widgets/linked_child_tile.dart';
-import '../widgets/therapist_bottom_navigation.dart';
+import '../../../therapist_shared/presentation/widgets/therapist_bottom_navigation.dart';
 import 'therapist_child_details_screen.dart';
+import 'therapist_add_child_screen.dart';
+import '../../../therapist_home/presentation/screens/therapist_home_screen.dart';
+import '../../../therapist_chat/presentation/screens/therapist_chat_screen.dart';
 
 class TherapistChildrenScreen extends StatelessWidget {
   const TherapistChildrenScreen({required this.children, super.key});
@@ -25,6 +28,12 @@ class TherapistChildrenScreen extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => TherapistChildDetailsScreen(child: child),
       ),
+    );
+  }
+
+  void _openAddChild(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const TherapistAddChildScreen()),
     );
   }
 
@@ -63,7 +72,7 @@ class TherapistChildrenScreen extends StatelessWidget {
                                   Transform.scale(
                                     scaleX: -1,
                                     child: Image.asset(
-                                      TherapistHomeAssets.arrowRight,
+                                      TherapistSharedAssets.arrowRight,
                                       width: 16,
                                       height: 16,
                                     ),
@@ -86,7 +95,9 @@ class TherapistChildrenScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 16),
+
                     const Text(
                       'Linked children',
                       style: TextStyle(
@@ -97,13 +108,18 @@ class TherapistChildrenScreen extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
+
                     const SizedBox(height: 16),
+
                     Column(
                       children: [
-                        for (var index = 0;
-                            index < children.length;
-                            index++) ...[
+                        for (
+                          var index = 0;
+                          index < children.length;
+                          index++
+                        ) ...[
                           if (index > 0) const SizedBox(height: 16),
+
                           LinkedChildTile(
                             avatarAsset: children[index].avatarAsset,
                             name: children[index].name,
@@ -116,11 +132,13 @@ class TherapistChildrenScreen extends StatelessWidget {
                         ],
                       ],
                     ),
+
                     const SizedBox(height: 24),
+
                     SizedBox(
                       height: 48,
                       child: ElevatedButton(
-                        onPressed: () => _showDemoMessage(context),
+                        onPressed: () => _openAddChild(context),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: TherapistAuthPalette.primary,
                           foregroundColor: Colors.white,
@@ -145,10 +163,20 @@ class TherapistChildrenScreen extends StatelessWidget {
                 ),
               ),
             ),
+
             TherapistBottomNavigation(
               selectedItem: 'Children',
               onDemoTap: _showDemoMessage,
-              onHomeTap: () => Navigator.of(context).maybePop(),
+              onHomeTap: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (_) => const TherapistHomeScreen(),
+                ),
+              ),
+              onChatTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const TherapistChatScreen(),
+                ),
+              ),
             ),
           ],
         ),

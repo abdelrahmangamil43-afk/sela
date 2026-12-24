@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../therapist_auth/presentation/therapist_auth_palette.dart';
+import '../../therapist_home_assets.dart';
 import 'therapist_portrait_avatar.dart';
 
 class LinkedChildTile extends StatelessWidget {
@@ -30,14 +31,7 @@ class LinkedChildTile extends StatelessWidget {
         color: Colors.white,
         borderRadius: cardRadius,
         border: Border(bottom: BorderSide(color: Color(0xFFD1D1D1))),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x1C000000),
-            offset: Offset.zero,
-            blurRadius: 45,
-            spreadRadius: 0,
-          ),
-        ],
+        boxShadow: [BoxShadow(color: Color(0x1C000000), blurRadius: 45)],
       ),
       child: Material(
         color: Colors.transparent,
@@ -93,11 +87,11 @@ class LinkedChildTile extends StatelessWidget {
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: CustomPaint(
-                      size: const Size.square(24),
-                      painter: _VuesaxArrowRightPainter(
-                        color: TherapistAuthPalette.primary,
-                      ),
+                    child: Image.asset(
+                      TherapistHomeAssets.arrowRight,
+                      width: 9,
+                      height: 18,
+                      color: TherapistAuthPalette.primary,
                     ),
                   ),
                 ],
@@ -107,35 +101,5 @@ class LinkedChildTile extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-class _VuesaxArrowRightPainter extends CustomPainter {
-  const _VuesaxArrowRightPainter({required this.color});
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    final arrow = Path()
-      ..moveTo(14.43, 5.93)
-      ..lineTo(20.5, 12)
-      ..lineTo(14.43, 18.07)
-      ..moveTo(3.5, 12)
-      ..lineTo(20.33, 12);
-
-    canvas.drawPath(arrow, paint);
-  }
-
-  @override
-  bool shouldRepaint(_VuesaxArrowRightPainter oldDelegate) {
-    return oldDelegate.color != color;
   }
 }

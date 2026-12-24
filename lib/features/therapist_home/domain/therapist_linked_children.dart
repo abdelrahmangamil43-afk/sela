@@ -1,5 +1,5 @@
 import '../therapist_home_assets.dart';
-import 'therapist_linked_child.dart';
+import '../../therapist_children/domain/therapist_linked_child.dart';
 
 const therapistLinkedChildren = <TherapistLinkedChild>[
   TherapistLinkedChild(

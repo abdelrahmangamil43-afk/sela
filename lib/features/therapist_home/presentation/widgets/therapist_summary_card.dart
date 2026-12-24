@@ -131,63 +131,15 @@ class _NotificationButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
-          child: Center(
-            child: CustomPaint(
-              size: const Size(18, 19),
-              painter: _NotificationBellPainter(),
+          child: const Center(
+            child: Icon(
+              Icons.notifications_none_rounded,
+              size: 26,
+              color: TherapistAuthPalette.primary,
             ),
           ),
         ),
       ),
     );
   }
-}
-
-class _NotificationBellPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bell = Path()
-      ..fillType = PathFillType.evenOdd
-      ..moveTo(8.79331, 18.36)
-      ..cubicTo(6.46331, 18.36, 4.13331, 17.99, 1.92331, 17.25)
-      ..cubicTo(1.08331, 16.96, 0.443307, 16.37, 0.163307, 15.6)
-      ..cubicTo(-0.126693, 14.83, -0.0266934, 13.98, 0.433307, 13.22)
-      ..lineTo(1.58331, 11.31)
-      ..cubicTo(1.82331, 10.91, 2.04331, 10.11, 2.04331, 9.64)
-      ..lineTo(2.04331, 6.75)
-      ..cubicTo(2.04331, 3.03, 5.07331, 0, 8.79331, 0)
-      ..cubicTo(12.5133, 0, 15.5433, 3.03, 15.5433, 6.75)
-      ..lineTo(15.5433, 9.64)
-      ..cubicTo(15.5433, 10.1, 15.7633, 10.91, 16.0033, 11.32)
-      ..lineTo(17.1433, 13.22)
-      ..cubicTo(17.5733, 13.94, 17.6533, 14.81, 17.3633, 15.6)
-      ..cubicTo(17.0733, 16.39, 16.4433, 16.99, 15.6533, 17.25)
-      ..cubicTo(13.4533, 17.99, 11.1233, 18.36, 8.79331, 18.36)
-      ..close()
-      ..moveTo(8.79331, 1.5)
-      ..cubicTo(5.90331, 1.5, 3.54331, 3.85, 3.54331, 6.75)
-      ..lineTo(3.54331, 9.64)
-      ..cubicTo(3.54331, 10.37, 3.24331, 11.45, 2.87331, 12.08)
-      ..lineTo(1.72331, 13.99)
-      ..cubicTo(1.50331, 14.36, 1.44331, 14.75, 1.57331, 15.08)
-      ..cubicTo(1.69331, 15.42, 1.99331, 15.68, 2.40331, 15.82)
-      ..cubicTo(6.58331, 17.22, 11.0133, 17.22, 15.1933, 15.82)
-      ..cubicTo(15.5533, 15.7, 15.8333, 15.43, 15.9633, 15.07)
-      ..cubicTo(16.0933, 14.71, 16.0633, 14.32, 15.8633, 13.99)
-      ..lineTo(14.7133, 12.08)
-      ..cubicTo(14.3333, 11.43, 14.0433, 10.36, 14.0433, 9.63)
-      ..lineTo(14.0433, 6.75)
-      ..cubicTo(14.0433, 3.85, 11.6933, 1.5, 8.79331, 1.5)
-      ..close();
-
-    canvas.drawPath(
-      bell,
-      Paint()
-        ..color = const Color(0xFF064B55)
-        ..style = PaintingStyle.fill,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _NotificationBellPainter oldDelegate) => false;
 }
